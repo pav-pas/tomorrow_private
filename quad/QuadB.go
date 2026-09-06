@@ -1,30 +1,41 @@
 package piscine
 
-import (
-	"github.com/01-edu/z01"
-)
+import "github.com/01-edu/z01"
 
-func quadconditionB(x int, y int, i int, j int) {
-	if (i == 0 && j == 0) || (i == x-1 && j == y-1) && (y != 1 && x != 1) {
+// drawCellB печатает один символ рамки QuadB
+// x, y — ширина и высота всей фигуры
+// i — столбец, j — строка
+func drawCellB(x, y, i, j int) {
+	if i == 0 && j == 0 { // левый верх
 		z01.PrintRune('/')
-	} else if (j == y-1 && i == 0) || (j == 0 && i == x-1) {
+	} else if (i == x-1 && j == 0) || (i == 0 && j == y-1) { // правый верх или левый низ
 		z01.PrintRune('\\')
-	} else if (i == 0 || i == x-1) && (j != 0 || j != y-1) {
+	} else if i == x-1 && j == y-1 { // правый низ
+		z01.PrintRune('/')
+	} else if i == 0 || i == x-1 || j == 0 || j == y-1 { // левый край || правый край || верх || низ
 		z01.PrintRune('*')
-	} else if (j == 0 || j == y-1) && (i != 0 || i != x-1) {
-		z01.PrintRune('*')
-	} else {
+	} else { // внутри
 		z01.PrintRune(' ')
 	}
 }
 
+// QuadB рисует прямоугольник шириной x и высотой y.
+// Если x или y ≤ 0 — ничего не выводится.
+// Пример при x=5, y=5:
+//
+//	/***\
+//	*   *
+//	*   *
+//	*   *
+//	\***/
 func QuadB(x, y int) {
-	if x > 0 && y > 0 {
-		for j := 0; j < y; j++ {
-			for i := 0; i < x; i++ {
-				quadconditionB(x, y, i, j)
-			}
-			z01.PrintRune('\n')
+	if x <= 0 || y <= 0 { // хоть один аргумент ≤ 0 — пустой вывод
+		return
+	}
+	for j := 0; j < y; j++ { // цикл по высоте (строки)
+		for i := 0; i < x; i++ { // цикл по ширине (столбцы)
+			drawCellB(x, y, i, j) // i, j — координаты текущей позиции вывода
 		}
+		z01.PrintRune('\n')
 	}
 }

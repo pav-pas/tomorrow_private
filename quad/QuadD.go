@@ -1,30 +1,39 @@
 package piscine
 
-import (
-	"github.com/01-edu/z01"
-)
+import "github.com/01-edu/z01"
 
-func quadconditionD(x int, y int, i int, j int) {
-	if (i == 0) && (j == 0 || j == y-1) {
+// drawCellD печатает один символ рамки QuadD
+// x, y — ширина и высота всей фигуры
+// i — столбец, j — строка
+func drawCellD(x, y, i, j int) {
+	if i == 0 && (j == 0 || j == y-1) { // левые углы
 		z01.PrintRune('A')
-	} else if (i == x-1) && (j == 0 || j == y-1) {
+	} else if i == x-1 && (j == 0 || j == y-1) { // правые углы
 		z01.PrintRune('C')
-	} else if (i == 0 || i == x-1) && (j != 0 && j != y-1) {
+	} else if i == 0 || i == x-1 || j == 0 || j == y-1 { // левый край || правый край || верх || низ
 		z01.PrintRune('B')
-	} else if (j == 0 || j == y-1) && (i != 0 && i != x-1) {
-		z01.PrintRune('B')
-	} else {
+	} else { // внутри
 		z01.PrintRune(' ')
 	}
 }
 
+// QuadD рисует прямоугольник шириной x и высотой y.
+// Если x или y ≤ 0 — ничего не выводится.
+// Пример при x=5, y=5:
+//
+//	ABBBC
+//	B   B
+//	B   B
+//	B   B
+//	ABBBC
 func QuadD(x, y int) {
-	if x > 0 && y > 0 {
-		for j := 0; j < y; j++ {
-			for i := 0; i < x; i++ {
-				quadconditionD(x, y, i, j)
-			}
-			z01.PrintRune('\n')
+	if x <= 0 || y <= 0 { // хоть один аргумент ≤ 0 — пустой вывод
+		return
+	}
+	for j := 0; j < y; j++ { // цикл по высоте (строки)
+		for i := 0; i < x; i++ { // цикл по ширине (столбцы)
+			drawCellD(x, y, i, j) // i, j — координаты текущей позиции вывода
 		}
+		z01.PrintRune('\n')
 	}
 }
