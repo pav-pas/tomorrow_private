@@ -1,0 +1,57 @@
+# Go / piscine — шпаргалка (то, что уже юзали)
+
+## Запуск теста
+cd ~/projects/tomorrow/piscinego
+go run ./go_test/test.go
+
+# посчитать строки вывода (например EightQueens → 92)
+go run ./go_test/test.go | wc -l
+
+
+## Форматирование (gofumpt)
+# показать diff, файлы НЕ меняет
+gofumpt -d .
+
+# переписать файлы под формат
+gofumpt -w .
+
+
+## Проверка ограничений задания (rc от 01-edu)
+# это НЕ флаги go run — отдельная утилита смотрит импорты/вызовы/литералы
+
+# установить один раз
+go install github.com/01-edu/rc@latest
+
+# две команды ниже — ОДНО И ТО ЖЕ:
+#   rc          — если ~/go/bin уже в PATH
+#   ~/go/bin/rc — полный путь (если rc not found)
+rc -cast --no-lit='\n[0-9]' eightqueens.go github.com/01-edu/z01.PrintRune len
+~/go/bin/rc -cast --no-lit='\n[0-9]' eightqueens.go github.com/01-edu/z01.PrintRune len
+
+# пустой вывод = ок; Cheating:/illegal-... = нарушение
+# -cast              = cast РАЗРЕШЁН (rune(...), int(...))
+# --no-lit='\n[0-9]' = нельзя литералы '\n' и '0'..'9'
+# дальше список того, что можно: PrintRune, len, ...
+
+# чтобы просто писать rc (добавить PATH в ~/.bashrc):
+# echo 'export PATH="$HOME/go/bin:$PATH"' >> ~/.bashrc && source ~/.bashrc
+
+# НЕ ставить: sudo apt install rc  — это другая программа
+
+
+## Git (сдача на платформу)
+git status
+git add <файл.go>
+git commit -m "quest ..."
+git pull --rebase          # подтянуть remote, свой коммит сверху (линейно)
+git pull --no-rebase       # подтянуть через merge-коммит
+git push
+
+# если push rejected → сначала pull, потом снова push
+# nano (сообщение merge): Ctrl+X → Y → Enter
+
+
+## Модуль
+# go.mod уже есть (module piscine)
+# зависимость z01 подтянется при сборке / go mod tidy
+go mod tidy
