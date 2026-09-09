@@ -1,0 +1,13 @@
+общее описание /home/dev/projects/tomorrow/tomorrow_private/TZ/TZ_analyze.txt
+
+скрипт /home/dev/projects/tomorrow/piscinego/printnbrinorder.go
+
+
+Allowed functions:
+
+github.com/01-edu/z01.PrintRune, os.Args, --allow-builtin
+
+
+ТЗ: 
+
+Write a function which prints the digits of an int passed in parameter in ascending order. All possible values of type int have to go through, excluding negative numbers. Conversion to int64 is not allowed.

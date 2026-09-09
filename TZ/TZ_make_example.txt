@@ -1,0 +1,26 @@
+общее описание /home/dev/projects/tomorrow/tomorrow_private/TZ/TZ_make.txt
+
+ожидаемый скрипт /home/dev/projects/tomorrow/piscinego/trimatoi.go
+
+
+Allowed functions: 
+
+github.com/01-edu/z01.PrintRune, --allow-builtin
+
+
+ТЗ: 
+
+Write a function that transforms numbers within a string, into an int.
+
+If the - sign is encountered before any number it should determine the sign of the returned int.
+
+This function should only return an int. In the case of an invalid input, the function should return 0.
+
+Note: There will never be more than one sign in a string in the tests.
+
+
+Expected function:
+
+func TrimAtoi(s string) int {
+
+}

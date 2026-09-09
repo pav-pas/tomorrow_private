@@ -1,0 +1,46 @@
+общее описание /home/dev/projects/tomorrow/tomorrow_private/TZ/TZ_make_v2.txt
+
+────────────────────────────────────────
+ВЫХОД
+────────────────────────────────────────
+ожидаемый скрипт: /home/dev/projects/tomorrow/piscinego/trimatoi.go
+пакет: piscine
+один файл, без main/тестов
+
+────────────────────────────────────────
+ОГРАНИЧЕНИЯ API
+────────────────────────────────────────
+Allowed functions:
+
+(пусто / не указано = все разрешены, см. общее тз §0)
+
+-- пример с жёстким лимитом (раскомментируй/подставь своё при необходимости):
+-- Allowed functions:
+-- github.com/01-edu/z01.PrintRune, --allow-builtin
+-- Forbidden: fmt, strconv, strings, bytes, regexp, unicode
+
+────────────────────────────────────────
+ТЗ
+────────────────────────────────────────
+Write a function that transforms numbers within a string, into an int.
+
+If the - sign is encountered before any number it should determine the sign of the returned int.
+
+This function should only return an int. In the case of an invalid input, the function should return 0.
+
+Note: There will never be more than one sign in a string in the tests.
+
+────────────────────────────────────────
+EXPECTED FUNCTION
+────────────────────────────────────────
+func TrimAtoi(s string) int {
+
+}
+
+────────────────────────────────────────
+ДОП. УКАЗАНИЯ К СТИЛЮ (опционально)
+────────────────────────────────────────
+- один проход по строке
+- без лишних аллокаций
+- короткие комментарии по этапам (сбор знака / цифр / возврат)
+- циклы с 0, если нет причины иначе
