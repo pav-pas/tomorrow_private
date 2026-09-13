@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "ask7",
+  "version": "1.0.0",
+  "description": "Send selected text as a prompt to your private AI backend and replace the selection with the reply.",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": ["https://lab7.kz/*"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "commands": {
+    "ask7-send": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Period",
+        "mac": "Command+Shift+Period"
+      },
+      "description": "Send selected text to ask7"
+    }
+  },
+  "action": {
+    "default_title": "ask7 — open settings"
+  }
+}

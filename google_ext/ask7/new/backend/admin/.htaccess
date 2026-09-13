@@ -1,0 +1,10 @@
+# Optional: add auth_basic / Require ip here for extra lock.
+# Example:
+# AuthType Basic
+# AuthName "ask7 admin"
+# AuthUserFile /path/to/.htpasswd
+# Require valid-user
+
+<IfModule mod_authz_core.c>
+  # Require ip 1.2.3.4
+</IfModule>

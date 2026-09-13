@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ask7</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --card: #1a1d24;
+      --text: #e8eaed;
+      --muted: #9aa0a6;
+      --accent: #3d8bfd;
+      --border: #2a2f3a;
+      --ok: #7dcea0;
+      --err: #f07178;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background:
+        radial-gradient(1000px 500px at 0% 0%, #1a2a40, transparent),
+        var(--bg);
+      color: var(--text);
+    }
+    main { margin: 40px auto; padding: 0 20px 48px; max-width: 1280px;}
+    .brand {
+      display: flex; align-items: center; gap: 14px; margin-bottom: 8px;
+      justify-content: space-between;
+    }
+    .brand-left {
+      display: flex; align-items: center; gap: 14px; min-width: 0;
+    }
+    .contact-dev {
+      flex-shrink: 0;
+      appearance: none;
+      border: 0;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      color: #0b1a12;
+      background: #7dcea0;
+      white-space: nowrap;
+    }
+    .contact-dev:hover { filter: brightness(1.06); }
+    .logo {
+      width: 44px; height: 44px; border-radius: 10px;
+      object-fit: contain;
+      background: transparent;
+      display: block;
+    }
+    h1 { font-size: 26px; margin: 0; letter-spacing: -0.03em; }
+    .lead { color: var(--muted); margin: 0 0 24px; line-height: 1.45; font-size: 14px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+    input[type="password"], input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #12151b;
+      color: var(--text);
+      font-size: 14px;
+      font-family: ui-monospace, Consolas, monospace;
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+    button {
+      appearance: none; border: 0; border-radius: 8px;
+      padding: 9px 14px; font-size: 13px; font-weight: 600;
+      cursor: pointer; background: var(--accent); color: #fff;
+    }
+    button.secondary {
+      background: transparent; color: var(--muted); border: 1px solid var(--border);
+    }
+    button:disabled { opacity: 0.5; cursor: default; }
+    .status-bar {
+      min-height: 0;
+      margin: 0 0 18px;
+      padding: 0;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--ok);
+      border: 1px solid transparent;
+      background: transparent;
+    }
+    .status-bar:not(:empty) {
+      padding: 10px 12px;
+      background: rgba(125, 206, 160, 0.08);
+      border-color: rgba(125, 206, 160, 0.25);
+    }
+    .status-bar.err {
+      color: var(--err);
+    }
+    .status-bar.err:not(:empty) {
+      background: rgba(240, 113, 120, 0.1);
+      border-color: rgba(240, 113, 120, 0.28);
+    }
+    .hint { margin: 8px 0 0; font-size: 12px; color: var(--muted); line-height: 1.4; }
+    .hidden { display: none !important; }
+    .mode-row {
+      display: flex; align-items: center; gap: 10px; margin-top: 8px;
+    }
+    .mode-row select {
+      background: #12151b; color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 10px; font-size: 13px;
+    }
+    .hotkey-val {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 13px; color: var(--text);
+      background: #12151b; border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 10px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+    th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; font-size: 12px; }
+    .balance-wrap {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #12151b;
+      border: 1px solid var(--border);
+    }
+    .balance-wrap.hidden { display: none !important; }
+    .balance-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0 0 4px;
+    }
+    .balance {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      margin: 0;
+      line-height: 1.2;
+    }
+    .balance.pos { color: var(--ok); }
+    .balance.neg { color: var(--err); }
+    .balance-meta {
+      margin: 6px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+    #historyWrap tr th:nth-child(1),#historyWrap tr td:nth-child(1) { width:100px;text-align: left; }
+    #historyWrap tr th:nth-child(3),#historyWrap tr td:nth-child(3) { width:100px;text-align: right; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand">
+      <div class="brand-left">
+        <img class="logo" src="icons/icon128.png" width="44" height="44" alt="ask7" />
+        <h1>ask7</h1>
+      </div>
+      <a class="contact-dev" href="https://t.me/pavpas" target="_blank" rel="noopener noreferrer">Связаться с разработчиком</a>
+    </div>
+    <p class="lead">Выделите текст в поле на странице и нажмите горячую клавишу — ответ подставитcя вместо выделения.</p>
+    <div id="status" class="status-bar" role="status" aria-live="polite"></div>
+
+    <div class="card">
+      <label for="authKey">Ключ (key)</label>
+      <input id="authKey" type="password" autocomplete="off" spellcheck="false" placeholder="ключ аккаунта" />
+      <div class="row">
+        <button id="save" type="button">Сохранить</button>
+        <button id="toggleKey" class="secondary" type="button">Показать</button>
+        <button id="balanceBtn" class="secondary" type="button">Узнать баланс</button>
+      </div>
+      <div id="balanceWrap" class="balance-wrap hidden">
+        <p class="balance-label">Баланс</p>
+        <p id="balanceAmount" class="balance"></p>
+        <p id="balanceMeta" class="balance-meta"></p>
+      </div>
+
+      <div id="testPanel" class="hidden">
+        <hr style="border:0;border-top:1px solid var(--border);margin:16px 0;" />
+        <label for="modeSelect">Режим</label>
+        <div class="mode-row">
+          <select id="modeSelect">
+            <option value="api">Боевой</option>
+            <option value="test">Тест</option>
+          </select>
+          <span class="hint" style="margin:0">Тест не вызывает ИИ и не списывает баланс.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <label>Горячая клавиша</label>
+      <div class="row" style="margin-top:0">
+        <span id="hotkeyVal" class="hotkey-val">…</span>
+        <button id="hotkeyBtn" class="secondary" type="button">Изменить</button>
+      </div>
+      <p class="hint">Chrome не умеет открывать только наше расширение — откроется общий список. Ищите блок <strong>ask7</strong> (страница постарается прокрутить к нему).</p>
+    </div>
+
+    <div class="card">
+      <div class="row" style="margin-top:0; justify-content:space-between; align-items:center">
+        <label style="margin:0">История запросов</label>
+        <button id="historyBtn" type="button">Загрузить</button>
+      </div>
+      <div id="historyWrap"></div>
+    </div>
+  </main>
+  <script src="options.js" type="module"></script>
+</body>
+</html>

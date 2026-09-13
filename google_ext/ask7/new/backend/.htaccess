@@ -1,0 +1,13 @@
+# Protect config and CLI from HTTP
+<Files "config.php">
+  Require all denied
+</Files>
+<Files "cli.php">
+  Require all denied
+</Files>
+<Files "prequest.txt">
+  Require all denied
+</Files>
+<FilesMatch "^(config\.example\.php|schema\.sql|prequest\.txt)$">
+  Require all denied
+</FilesMatch>
